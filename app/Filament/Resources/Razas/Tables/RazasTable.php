@@ -14,8 +14,9 @@ class RazasTable
     {
         return $table
             ->columns([
-                TextColumn::make('idEspecie')
-                    ->numeric()
+                TextColumn::make('especie.nombreEspecie')
+                    ->label('Especie')
+                    ->searchable()
                     ->sortable(),
                 TextColumn::make('nombreRaza')
                     ->searchable(),

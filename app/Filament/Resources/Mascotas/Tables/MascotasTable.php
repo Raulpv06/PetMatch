@@ -14,28 +14,19 @@ class MascotasTable
     {
         return $table
             ->columns([
-                /*TextColumn::make('idRaza')
-                    ->numeric()
-                    ->sortable(),*/
+                TextColumn::make('nombre')
+                    ->searchable(),
                 TextColumn::make('raza.nombreRaza') // Cambia 'nombreRaza' por el campo real en tu tabla razas
                     ->label('Raza')
                     ->searchable()
                     ->sortable(),
-                /*TextColumn::make('idEstadoMascota')
-                    ->numeric()
-                    ->sortable(),*/
                 TextColumn::make('estadoMascota.nombreEstado') // Cambia según la relación y columna de tu estado
                     ->label('Estado')
                     ->searchable()
                     ->sortable(),
-                /*TextColumn::make('idUsuario')
-                    ->numeric()
-                    ->sortable(),*/
                 TextColumn::make('usuario.nombre') // Muestra el nombre del usuario asignado
                     ->label('Usuario')
-                    ->searchable(),
-                TextColumn::make('nombre')
-                    ->searchable(),
+                    ->searchable(),             
                 TextColumn::make('edadEstimadaMeses')
                     ->numeric()
                     ->sortable(),
