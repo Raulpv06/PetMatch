@@ -20,8 +20,8 @@ return new class extends Migration
             $table->timestamps();
 
             // NOTA: Cuando  se fusionen las ramas se descomentan estas dos líneas:
-            // $table->foreign('idMascota')->references('idMascota')->on('MASCOTA');
-            // $table->foreign('idAdoptante')->references('idAdoptante')->on('ADOPTANTE');
+            $table->foreign('idMascota')->references('idMascota')->on('MASCOTA');
+            $table->foreign('idAdoptante')->references('idAdoptante')->on('ADOPTANTE');
         });
     }
 

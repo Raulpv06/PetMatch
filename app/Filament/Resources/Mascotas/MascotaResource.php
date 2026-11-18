@@ -13,12 +13,17 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class MascotaResource extends Resource
 {
     protected static ?string $model = Mascota::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHeart;
+    protected static string|UnitEnum|null $navigationGroup = 'Gestión del Refugio';
+
+    protected static ?string $modelLabel = 'Mascota';
+    protected static ?string $pluralModelLabel = 'Mascotas';
 
     public static function form(Schema $schema): Schema
     {
@@ -28,13 +33,6 @@ class MascotaResource extends Resource
     public static function table(Table $table): Table
     {
         return MascotasTable::configure($table);
-    }
-
-    public static function getRelations(): array
-    {
-        return [
-            //
-        ];
     }
 
     public static function getPages(): array
