@@ -14,7 +14,7 @@ return new class extends Migration
             $table->id('idMascota');
             $table->foreignId('idRaza')->constrained('razas', 'idRaza');
             $table->foreignId('idEstadoMascota')->constrained('estado_mascotas', 'idEstadoMascota');
-            $table->foreignId('idUsuario')->constrained('usuario', 'idUsuario'); 
+            $table->foreignId('idUsuario')->constrained('USUARIO', 'idUsuario'); 
             $table->string('nombre', 60);
             $table->smallInteger('edadEstimadaMeses')->nullable();
             $table->char('sexo', 1);

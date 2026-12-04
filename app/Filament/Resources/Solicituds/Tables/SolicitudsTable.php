@@ -7,7 +7,9 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class SolicitudsTable
 {
@@ -15,37 +17,49 @@ class SolicitudsTable
     {
         return $table
             ->columns([
-                TextColumn::make('idMascota')
-                    ->numeric()
+                TextColumn::make('idSolicitud')
+                    ->label('Folio')
                     ->sortable(),
-                TextColumn::make('idAdoptante')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('idEstadoSolicitud')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('idUsuario')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('fechaSolicitud')
-                    ->dateTime()
-                    ->sortable(),
-                TextColumn::make('motivoRechazo')
+
+                TextColumn::make('mascota.nombre')
+                    ->label('Mascota')
+                    ->sortable()
                     ->searchable(),
-                TextColumn::make('fechaResolucion')
-                    ->dateTime()
+
+                TextColumn::make('adoptante.nombre')
+                    ->label('Adoptante')
+                    ->formatStateUsing(fn ($record): string => trim("{$record?->adoptante?->nombre} {$record?->adoptante?->apellidoPaterno}"))
+                    ->searchable(query: function (Builder $query, string $search): Builder {
+                        return $query->whereHas('adoptante', function (Builder $q) use ($search) {
+                            $q->where('nombre', 'like', "%{$search}%")
+                                ->orWhere('apellidoPaterno', 'like', "%{$search}%");
+                        });
+                    }),
+
+                TextColumn::make('estado.nombreEstado')
+                    ->label('Estado')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'Aprobada' => 'success',
+                        'En revisión' => 'warning',
+                        'Rechazada' => 'danger',
+                        'Cancelada' => 'gray',
+                        default => 'info',
+                    }),
+
+                TextColumn::make('fechaSolicitud')
+                    ->label('Fecha de Solicitud')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+
+                TextColumn::make('usuario.nombre')
+                    ->label('Atendido por')
+                    ->formatStateUsing(fn ($record): string => trim("{$record?->usuario?->nombre} {$record?->usuario?->apellidoPaterno}")),
             ])
             ->filters([
-                //
+                SelectFilter::make('idEstadoSolicitud')
+                    ->label('Filtrar por Estado')
+                    ->relationship('estado', 'nombreEstado'),
             ])
             ->recordActions([
                 ViewAction::make(),
@@ -53,8 +67,10 @@ class SolicitudsTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->authorizeIndividualRecords(),
                 ]),
-            ]);
+            ])
+            ->defaultSort('fechaSolicitud', 'desc');
     }
 }

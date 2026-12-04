@@ -13,12 +13,17 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class EspecieResource extends Resource
 {
     protected static ?string $model = Especie::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTag;
+    protected static string|UnitEnum|null $navigationGroup = 'Catálogos';
+
+    protected static ?string $modelLabel = 'Especie';
+    protected static ?string $pluralModelLabel = 'Especies';
 
     public static function form(Schema $schema): Schema
     {
@@ -28,13 +33,6 @@ class EspecieResource extends Resource
     public static function table(Table $table): Table
     {
         return EspeciesTable::configure($table);
-    }
-
-    public static function getRelations(): array
-    {
-        return [
-            //
-        ];
     }
 
     public static function getPages(): array

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Razas\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
@@ -19,17 +20,23 @@ class RazasTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('nombreRaza')
-                    ->searchable(),
+                    ->label('Raza')
+                    ->searchable()
+                    ->sortable(),
             ])
             ->filters([
                 //
             ])
             ->recordActions([
                 EditAction::make(),
+                DeleteAction::make()
+                    ->successNotificationTitle('Raza eliminada correctamente.'),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->authorizeIndividualRecords()
+                        ->successNotificationTitle('Razas elegibles eliminadas correctamente.'),
                 ]),
             ]);
     }
