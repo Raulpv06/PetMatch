@@ -67,6 +67,8 @@ class SolicitudForm
 
                         DateTimePicker::make('fechaSolicitud')
                             ->label('Fecha de Solicitud')
+                            ->maxDate(now()) // Bloquea días futuros en el selector visual del navegador
+                            ->beforeOrEqual('today')
                             ->default(now())
                             ->required()
                             ->validationMessages([
@@ -85,6 +87,8 @@ class SolicitudForm
 
                         DateTimePicker::make('fechaResolucion')
                             ->label('Fecha de Resolución')
+                            ->maxDate(now()) // Bloquea días futuros en el selector visual del navegador
+                            ->beforeOrEqual('today')
                             ->visible(fn ($get): bool => in_array((int) $get('idEstadoSolicitud'), [2, 3, 4]))
                             ->default(now()),
                     ])->columns(2),

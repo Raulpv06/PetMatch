@@ -45,6 +45,8 @@ class AdoptanteForm
                     ->numeric()
                     ->length(5),
                 DateTimePicker::make('fechaRegistro')
+                    ->maxDate(now()) // Bloquea días futuros en el selector visual del navegador
+                    ->beforeOrEqual('today')
                     ->required(),
             ]);
     }

@@ -23,6 +23,8 @@ class SeguimientoSolicitudForm
                     ->required()
                     ->numeric(),
                 DateTimePicker::make('fechaCambio')
+                    ->maxDate(now()) // Bloquea días futuros en el selector visual del navegador
+                    ->beforeOrEqual('today')
                     ->required(),
                 Textarea::make('notas')
                     ->columnSpanFull(),

@@ -68,6 +68,8 @@ class MascotaForm
 
                 DatePicker::make('fechaIngreso')
                     ->label('Fecha de ingreso')
+                    ->maxDate(now()) // Bloquea días futuros en el selector visual del navegador
+                    ->beforeOrEqual('today') // Valida en Laravel (backend) que no sea mayor a hoy
                     ->required()
                     ->default(now()),
 
